@@ -1,0 +1,45 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Корзина{% endblock %}
+
+{% block content %}
+<h1>Корзина</h1>
+
+{% if cart_items %}
+    <table class="cart-table">
+        <thead>
+        <tr>
+            <th>Товар</th>
+            <th>Кол-во</th>
+            <th>Сумма</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for item in cart_items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.item_total }} ₽</td>
+                <td>
+                    <a class="link" href="{% url 'cart_add' item.product.id %}">+</a>
+                    <a class="link" href="{% url 'cart_remove' item.product.id %}">−</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <p class="total">Итого: <strong>{{ total_price }} ₽</strong></p>
+
+    <div class="cart-actions">
+        <a class="btn-secondary" href="{% url 'cart_clear' %}">Очистить корзину</a>
+        <a class="btn" href="{% url 'product_list' %}">Продолжить покупки</a>
+    </div>
+{% else %}
+    <p>Корзина пуста.</p>
+    <a class="btn" href="{% url 'product_list' %}">Перейти к товарам</a>
+{% endif %}
+{% endblock %}
+
+

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Магазин{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header class="header">
+    <div class="container header-inner">
+        <a href="{% url 'product_list' %}" class="logo">МиниМагазин</a>
+        <nav class="nav">
+            <a href="{% url 'product_list' %}">Товары</a>
+            <a href="{% url 'cart_detail' %}">Корзина</a>
+        </nav>
+    </div>
+</header>
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>
+
+
